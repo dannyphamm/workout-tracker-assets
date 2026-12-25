@@ -25,7 +25,7 @@ const press=(where,g,{one:o1,a0,a1,more={}}={})=>{const b=LIE[where],s=where=='i
 const smithRail=x=>pad([[x,20],[x,187]],RACK,4);
 const armsOn=(where,A,g,o={})=>V({k:A.map(a=>({...LIE[where],a})),sc:LSC[where](),eq:gear(g),key:0,...o});
 // lying fly drawn from above: bench runs up the page
-const topFly=(g='db')=>F({k:[{h:[100,112],a:['E',22,9,45,3]},{h:[100,112],a:['E',12,15,-9,9]}].map(p=>({...p,g:['E',5,26,8,46]})),sc:[...pad([[100,30],[100,118]],PAD,30)],eq:both(g),key:.15});
+const topFly=(g='db')=>F({k:[{h:[100,112],a:['E',22,9,45,3]},{h:[100,112],a:['E',12,15,-9,9]}].map(p=>({...p,g:['E',5,26,8,46]})),sc:[box(76,28,48,104,RACK,6)],eq:both(g),key:.15});
 
 // ===== push-ups and planks =====
 const plank=(sy,o={})=>{const A=o.A||[30,170],L=122,th=Math.asin(Math.max(-1,Math.min(1,(A[1]-sy)/L))),q=l=>[A[0]+l*Math.cos(th),A[1]-l*Math.sin(th)];const h=q(75.8),sh=q(121.8);return{h,l:90-th*D,hd:62-th*D*.5,g:['P',...A,62],a:['P',o.hx??146,o.hy??183,1],_s:sh}};
@@ -156,7 +156,7 @@ def('064',()=>{const m=squat('back');m.k=HG.rdl.map(p=>({...p,l:Math.min(p.l,70)
 def('058',()=>V({k:[{h:[96,112],l:142,hd:130},{h:[96,112],l:52,hd:44}].map(p=>({...p,g:['P',48,170,42],a:['T',12,12,1]})),sc:[...pad([[92,130],[108,122]],PAD,9),...pad([[100,130],[100,186]],RACK,5),...pad([[40,186],[126,186]],RACK,4),...pad([[42,160],[42,186]],RACK,5)],key:.85}));
 def('277',()=>V({k:[{h:[108,128],l:88,hd:70,g:['A',176,182,90]},{h:[82,98],l:8,g:['A',106,182,90]}].map(p=>({...p,a:['T',14,12,1]})),sc:[...pad([[68,152],[92,152]],PAD,11),...pad([[80,156],[80,186]],RACK,5),...pad([[36,120],[36,186]],RACK,5),...pad([[36,186],[120,186]],RACK,4)],key:.6}));
 def('059',()=>floorV([{h:[96,178],l:91,hd:84,a:['A',4,2],g:['A',179,181,120]},{h:[96,178],l:70,hd:50,a:['A',-22,-24],g:['A',194,200,130]}]));
-const TOP=(a0,a1,g)=>F({k:[a0,a1].map((a,i)=>({h:[100,112],a,g:['A',4,2]})),sc:[...pad([[100,44],[100,126]],PAD,30)],eq:gear(g),key:1});
+const TOP=(a0,a1,g)=>F({k:[a0,a1].map((a,i)=>({h:[100,112],a,g:['A',4,2]})),sc:[box(76,34,48,104,RACK,6)],eq:gear(g),key:1});
 def('215 307',()=>TOP(['A',100,100],['A',152,152],''));
 // ---- shoulders
 const frontBent=(A,g,o={})=>F({k:A.map(a=>({h:[100,112],ts:.52,hy:11,a,g:['P',13,182]})),headFront:1,eq:gear(g),key:1,...o});
