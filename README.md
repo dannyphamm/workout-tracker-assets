@@ -1,27 +1,29 @@
 # workout-tracker-assets
 
-Public exercise illustration assets for [Workout Tracker](https://github.com/dannyphamm/workout-tracker).
+Public exercise figures for [Workout Tracker](https://github.com/dannyphamm/workout-tracker): one unisex mannequin, with the target muscle in red.
 
 ## Layout
 
-```
-exercises/b4/{exerciseId}_{male|female}_{dark|light}.png
-```
-
-- Style: **B4** (warm skin, coral target muscle, teal plates)
-- Size: 128×128 PNG
-- Count: 468 exercises × 2 genders × 2 themes
+| Path | Used for |
+|---|---|
+| `figures/icon/{exerciseId}_{dark\|light}.webp` | List icons, 192×192, transparent |
+| `figures/motion/{exerciseId}.json` | Detail animation, drawn by the app |
+| `figures/svg/{exerciseId}.svg` | The same animation as a standalone SVG |
+| `generator/` | Draws all of the above from pose data |
 
 ## CDN
 
-jsDelivr (recommended):
+Pin a commit. The app does, and `@main` is cached.
 
 ```
-https://cdn.jsdelivr.net/gh/dannyphamm/workout-tracker-assets@main/exercises/b4/ex-001_male_dark.png
+https://cdn.jsdelivr.net/gh/dannyphamm/workout-tracker-assets@<commit>/figures/icon/ex-001_dark.webp
 ```
 
-GitHub raw:
+**Do not rewrite this repo's history.** Older app versions load the previous PNG artwork from commit `ea57cd9`.
 
-```
-https://raw.githubusercontent.com/dannyphamm/workout-tracker-assets/main/exercises/b4/ex-001_male_dark.png
-```
+## Adding an exercise
+
+1. Add its `id`, `name` and `target` to `generator/catalog.json`.
+2. Add its poses to `generator/lib.mjs`, usually by reusing a movement that is already there.
+3. Run `node generator/generate.mjs "<path to Chrome or Edge>"`, then `python generator/icons.py`.
+4. Commit, then update the pinned commit in the app's `lib/exerciseImages.ts`.
