@@ -23,7 +23,7 @@ https://cdn.jsdelivr.net/gh/dannyphamm/workout-tracker-assets@<commit>/figures/i
 
 ## Adding an exercise
 
-1. Add its `id`, `name` and `target` to `generator/catalog.json`.
+1. Add it to `generator/catalog.json`: `id`, `name`, `equipment` and `muscle` as in the exercise list, and `target`, the muscle to paint red (a name from `hot` in `generator/engine.mjs`).
 2. Add its poses to `generator/lib.mjs`, usually by reusing a movement that is already there.
-3. Run `node generator/generate.mjs "<path to Chrome or Edge>"`, then `python generator/icons.py`.
+3. Run `node generator/generate.mjs "<path to Chrome or Edge>"`, then `python generator/icons.py`. This draws only figures that do not exist yet. Add ids (`ex-059 ex-104`) to redraw those, or `all`.
 4. Commit, then update the pinned commit in the app's `lib/exerciseImages.ts`.
