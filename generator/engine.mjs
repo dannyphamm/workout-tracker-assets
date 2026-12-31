@@ -79,9 +79,9 @@ export function unify(m){if(!m.k||m.k.length<2)return m;const k=m.k.map(p=>({...
 const mir=p=>[p,p.map(([x,y])=>[x,-y]).reverse()];
 function hot(v,target){const Pt=(k,a,b,s,d)=>[k,patch(PR[k.replace('2','')+(v=='F'&&PR[k.replace('2','')+'F']?'F':'')],a,b,s,d)],W=(k,a,b)=>[k,limb(PR[k.replace('2','')+(v=='F'&&PR[k.replace('2','')+'F']?'F':'')],-.7,a,b)],F=pts=>['to',smooth(pts)];
  const two=f=>[...f(''),...f('2')];
- if(v=='S')return({Chest:[Pt('to',19,42,1)],Lats:[Pt('to',14,38,-1)],Trapezius:[Pt('to',31,46,-1)],Abs:[Pt('to',2,24,1)],Obliques:[Pt('to',2,24,1,.5)],Shoulders:[W('ua',0,12)],Biceps:[Pt('ua',4,23,-1)],Triceps:[Pt('ua',4,23,1)],Brachialis:[Pt('ua',13,25,-1),W('fa',0,11)],Quads:[Pt('th',5,35,-1)],Hamstrings:[Pt('th',7,35,1)],Glutes:[Pt('th',-5,17,1)],Calves:[Pt('sh',4,25,1)],Shins:[Pt('sh',5,27,-1)],Adductors:[W('th',4,30)]})[target];
+ if(v=='S')return({Chest:[Pt('to',19,42,1)],Lats:[Pt('to',14,38,-1)],Trapezius:[Pt('to',31,46,-1)],Abs:[Pt('to',2,24,1)],Obliques:[Pt('to',2,24,1,.5)],Shoulders:[W('ua',0,12)],Biceps:[Pt('ua',4,23,-1)],Triceps:[Pt('ua',4,23,1)],Brachialis:[Pt('ua',13,25,-1),W('fa',0,11)],Quads:[Pt('th',5,35,-1)],Hamstrings:[Pt('th',7,35,1)],Glutes:[Pt('th',-5,17,1)],Calves:[Pt('sh',4,25,1)],Shins:[Pt('sh',5,27,-1)],Adductors:[W('th',4,30)],Forearms:[W('fa',1,21)],'Lower back':[Pt('to',-2,17,-1)],Neck:[['hd','M-4.6 1L-4.3-8.500L4.3-8.500L5 1Z']]})[target];
  return({Chest:mir([[25,1.5],[24,8],[28,13.5],[36,14],[40,8],[39,1.500]]).map(F),Lats:[Pt('to',14,37,-1,-.5),Pt('to',14,37,1,-.5)],Trapezius:[F([[38,-9],[44,-13],[48,-7],[50,0],[48,7],[44,13],[38,9],[33,0]])],Abs:[F([[3,-6],[3,6],[14,6.500],[23,6],[23,-6],[14,-6.500]])],Obliques:[Pt('to',1,22,-1,-.35),Pt('to',1,22,1,-.35)],
-  Shoulders:two(k=>[W('ua'+k,0,12)]),Biceps:two(k=>[W('ua'+k,6,22)]),Triceps:two(k=>[W('ua'+k,6,23)]),Brachialis:two(k=>[W('ua'+k,17,25),W('fa'+k,0,11)]),Quads:two(k=>[W('th'+k,5,31)]),Hamstrings:two(k=>[W('th'+k,8,33)]),Glutes:[Pt('to',-3,8,1,-.1),Pt('to',-3,8,-1,-.1),Pt('th',0,13,-1),Pt('th2',0,13,1)],Calves:two(k=>[W('sh'+k,3,22)]),Adductors:[Pt('th',4,30,1),Pt('th2',4,30,-1)]})[target]}
+  Shoulders:two(k=>[W('ua'+k,0,12)]),Biceps:two(k=>[W('ua'+k,6,22)]),Triceps:two(k=>[W('ua'+k,6,23)]),Brachialis:two(k=>[W('ua'+k,17,25),W('fa'+k,0,11)]),Quads:two(k=>[W('th'+k,5,31)]),Hamstrings:two(k=>[W('th'+k,8,33)]),Glutes:[Pt('to',-3,8,1,-.1),Pt('to',-3,8,-1,-.1),Pt('th',0,13,-1),Pt('th2',0,13,1)],Calves:two(k=>[W('sh'+k,3,22)]),Adductors:[Pt('th',4,30,1),Pt('th2',4,30,-1)],Forearms:two(k=>[W('fa'+k,1,21)])})[target]}
 // ---------- drawing ----------
 const o=d=>S(d,INK,INK,3.4),f=(d,c)=>S(d,c);
 export function draw(m0,target,frames=14){const m=unify(m0),v=m.v,L=[],put=(k,s)=>{const q=L.at(-1);q&&q[0]==k?q[1].push(...s):L.push([k,[...s]])};
@@ -90,7 +90,7 @@ export function draw(m0,target,frames=14){const m=unify(m0),v=m.v,L=[],put=(k,s)
  const H=hot(v,m.hot||target)||[],heat=ks=>H.forEach(([k,d])=>ks.includes(k)&&put(k,[f(d,HOT)]));
  const hand=(k,c)=>put('ha'+k,[circ(0,0,4.8,c)]),eq=m.eq||[];eq.forEach((e,i)=>e.n=e.to||typeof e.at=='function'?'q'+i:e.at);const Q=z=>eq.filter(e=>(e.z||'front')==z).forEach(e=>put(e.n,e.s));
  put(null,m.sc||[]);Q('back');
- if(v=='S'){blob(['ua2','fa2'],'b');hand('2','b');Q('farhand');blob(['ft2','sh2','th2'],'b');blob(['hd','to','ft','sh','th'],'a');heat(['to','th','sh']);Q('mid');blob(['ua','fa'],'a');heat(['ua','fa']);hand('','a');Q('front')}
+ if(v=='S'){blob(['ua2','fa2'],'b');hand('2','b');Q('farhand');blob(['ft2','sh2','th2'],'b');blob(['hd','to','ft','sh','th'],'a');heat(['to','th','sh','hd']);Q('mid');blob(['ua','fa'],'a');heat(['ua','fa']);hand('','a');Q('front')}
  else{const legs=['ft','sh','th','ft2','sh2','th2'];if(m.headFront){blob([...legs,'to'],'a');heat(['to','th','th2','sh','sh2']);blob(['hd'],'a')}else{blob([...legs,'hd','to'],'a');heat(['to','th','th2','sh','sh2'])}Q('mid');for(const k of['','2']){blob(['ua'+k,'fa'+k],'a');heat(['ua'+k,'fa'+k]);hand(k,'a')}Q('farhand');Q('front')}
  put(null,m.fg||[]);
  const cyc=!!(m.cyc||m.f&&!m.pp),N=cyc?frames+2:frames,T=[];for(let i=0;i<(cyc?N:N+1);i++)T.push(i/N);
